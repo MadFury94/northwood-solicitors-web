@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+    --background: #ffffff;
+    --foreground: #2d2d2d;
+    --primary-gold: #d4a574;
+    --primary-navy: #0a1628;
+    --secondary-blue: #1e3a5f;
+    --dark-grey: #4a4a4a;
+    --light-grey: #f5f7fa;
+    --accent-burgundy: #8b2635;
+    --light-gold: #f4e4d0;
+}
+
+@theme inline {
+    --color-primary-gold: var(--primary-gold);
+    --color-primary-navy: var(--primary-navy);
+    --color-secondary-blue: var(--secondary-blue);
+    --color-dark-grey: var(--dark-grey);
+    --color-light-grey: var(--light-grey);
+    --color-accent-burgundy: var(--accent-burgundy);
+    --color-light-gold: var(--light-gold);
+
+    --font-poppins: var(--font-poppins);
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-poppins);
+    line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+}
+
+h1 {
+    line-height: 1.2;
+    color: var(--primary-navy);
+}
+
+.text-balance {
+    text-wrap: balance;
+}
