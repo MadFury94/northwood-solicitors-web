@@ -2,65 +2,90 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 
 const CTASection = () => {
     return (
-        <section className="relative py-32 overflow-hidden">
-            <div className="absolute inset-0">
-                <Image
-                    src="/cta-bg.jpg"
-                    alt="Contact Background"
-                    fill
-                    className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-navy/95 to-secondary-blue/90"></div>
-            </div>
+        <section className="py-24 bg-[#f9f9f9] font-manrope">
+            <div className="max-w-[1200px] mx-auto px-4">
+                <div className="grid lg:grid-cols-2 gap-16 items-center">
 
-            <div className="max-w-[1200px] mx-auto px-6 relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center text-white"
-                >
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                        Ready to Discuss Your Case?
-                    </h2>
-                    <p className="text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
-                        Get expert legal advice from our experienced solicitors. Contact us today for a free initial consultation.
-                    </p>
-                    <div className="flex flex-wrap gap-4 justify-center">
-                        <Link href="/contact">
-                            <button className="bg-primary-gold text-white px-10 py-5 rounded-full font-bold uppercase text-sm hover:bg-white hover:text-primary-navy transition-all shadow-xl flex items-center gap-2 group">
-                                Get Started
-                                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                            </button>
-                        </Link>
-                        <a href="tel:+44XXXXXXXXX">
-                            <button className="bg-transparent border-2 border-white text-white px-10 py-5 rounded-full font-bold uppercase text-sm hover:bg-white hover:text-primary-navy transition-all">
-                                Call Us Now
-                            </button>
-                        </a>
-                    </div>
+                    {/* Left Column - Text/Info */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                    >
+                        <h5 className="text-primary-red font-bold text-[15px] mb-3">
+                            Contact Us
+                        </h5>
+                        <h2 className="text-4xl md:text-[45px] font-bold text-primary-navy leading-[1.1] mb-6">
+                            Free Appointment
+                        </h2>
+                        <p className="text-dark-grey text-[15px] leading-[1.8] mb-8">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
+                        </p>
 
-                    <div className="grid md:grid-cols-3 gap-8 mt-20 pt-12 border-t border-white/20">
-                        <div>
-                            <div className="text-5xl font-bold text-primary-gold mb-2">500+</div>
-                            <div className="text-sm text-gray-300 uppercase tracking-wider">Cases Won</div>
+                        <div className="bg-white p-8 border-l-4 border-primary-red shadow-sm">
+                            <h4 className="text-[20px] font-bold text-primary-navy mb-2">
+                                Professional Staff
+                            </h4>
+                            <p className="text-dark-grey text-[15px] leading-[1.6]">
+                                A dedicated team of experts ready to assist you with all your immigration tracking needs.
+                            </p>
                         </div>
-                        <div>
-                            <div className="text-5xl font-bold text-primary-gold mb-2">25+</div>
-                            <div className="text-sm text-gray-300 uppercase tracking-wider">Years Experience</div>
-                        </div>
-                        <div>
-                            <div className="text-5xl font-bold text-primary-gold mb-2">98%</div>
-                            <div className="text-sm text-gray-300 uppercase tracking-wider">Client Satisfaction</div>
-                        </div>
-                    </div>
-                </motion.div>
+                    </motion.div>
+
+                    {/* Right Column - Form */}
+                    <motion.div
+                        initial={{ opacity: 0, x: 30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        className="bg-white p-10 shadow-lg"
+                    >
+                        <form className="space-y-6">
+                            <div className="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <input
+                                        type="text"
+                                        placeholder="Your Name *"
+                                        className="w-full bg-[#f9f9f9] border border-gray-200 px-4 py-3 text-[14px] text-dark-grey focus:outline-none focus:border-primary-red transition-colors"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <input
+                                        type="email"
+                                        placeholder="Your Email *"
+                                        className="w-full bg-[#f9f9f9] border border-gray-200 px-4 py-3 text-[14px] text-dark-grey focus:outline-none focus:border-primary-red transition-colors"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            <div>
+                                <input
+                                    type="text"
+                                    placeholder="Subject"
+                                    className="w-full bg-[#f9f9f9] border border-gray-200 px-4 py-3 text-[14px] text-dark-grey focus:outline-none focus:border-primary-red transition-colors"
+                                />
+                            </div>
+                            <div>
+                                <textarea
+                                    placeholder="Message *"
+                                    rows={5}
+                                    className="w-full bg-[#f9f9f9] border border-gray-200 px-4 py-3 text-[14px] text-dark-grey focus:outline-none focus:border-primary-red transition-colors resize-none"
+                                    required
+                                ></textarea>
+                            </div>
+                            <button
+                                type="submit"
+                                className="w-full bg-primary-red text-white py-4 font-bold text-[13px] tracking-wide hover:bg-primary-navy transition-colors"
+                            >
+                                Send Message
+                            </button>
+                        </form>
+                    </motion.div>
+
+                </div>
             </div>
         </section>
     );

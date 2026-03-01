@@ -2,46 +2,46 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Linkedin } from 'lucide-react';
+import { MapPin, Mail, Phone, Clock, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
 
 const Footer = () => {
     return (
-        <footer className="bg-primary-navy text-white">
-            <div className="max-w-[1200px] mx-auto px-6 py-16">
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-                    {/* About */}
+        <footer className="bg-[#0B1A28] text-white font-manrope pt-20 pb-10">
+            <div className="max-w-[1200px] mx-auto px-4">
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+                    {/* Column 1: About/Logo */}
                     <div>
-                        <Image
-                            src="/logo-white.png"
-                            alt="Northwood Solicitors"
-                            width={180}
-                            height={60}
-                            className="h-12 w-auto mb-6"
-                        />
-                        <p className="text-gray-300 text-sm leading-relaxed mb-6">
-                            Providing expert legal services with integrity, professionalism, and dedication to our clients for over 25 years.
+                        <div className="text-3xl font-bold tracking-tight mb-6">
+                            <span className="text-white">NORTHWOOD</span>
+                        </div>
+                        <p className="text-white/70 text-[15px] leading-[1.8] mb-8">
+                            Empowering your journey with expert guidance. We simplify complex processes, ensuring a smooth path to your destination.
                         </p>
-                        <div className="flex gap-4">
-                            <a href="#" className="bg-white/10 p-2 rounded-full hover:bg-primary-gold transition-colors">
-                                <Facebook size={18} />
+                        <div className="flex gap-3">
+                            <a href="#" className="bg-white/5 p-2.5 rounded-full hover:bg-primary-red transition-colors text-white">
+                                <Facebook size={16} />
                             </a>
-                            <a href="#" className="bg-white/10 p-2 rounded-full hover:bg-primary-gold transition-colors">
-                                <Twitter size={18} />
+                            <a href="#" className="bg-white/5 p-2.5 rounded-full hover:bg-primary-red transition-colors text-white">
+                                <Twitter size={16} />
                             </a>
-                            <a href="#" className="bg-white/10 p-2 rounded-full hover:bg-primary-gold transition-colors">
-                                <Linkedin size={18} />
+                            <a href="#" className="bg-white/5 p-2.5 rounded-full hover:bg-primary-red transition-colors text-white">
+                                <Linkedin size={16} />
+                            </a>
+                            <a href="#" className="bg-white/5 p-2.5 rounded-full hover:bg-primary-red transition-colors text-white">
+                                <Instagram size={16} />
                             </a>
                         </div>
                     </div>
 
-                    {/* Quick Links */}
+                    {/* Column 2: Quick Links */}
                     <div>
-                        <h3 className="text-lg font-bold mb-6 text-primary-gold">Quick Links</h3>
-                        <ul className="space-y-3">
-                            {['Home', 'About Us', 'Services', 'Contact'].map((link) => (
+                        <h4 className="text-[20px] font-bold mb-6 text-white">Quick Links</h4>
+                        <ul className="space-y-4">
+                            {['Home', 'About Us', 'Services', 'Pricing', 'Contact'].map((link) => (
                                 <li key={link}>
-                                    <Link href={`/${link.toLowerCase().replace(' ', '-')}`} className="text-gray-300 hover:text-primary-gold transition-colors text-sm">
+                                    <Link href="#" className="text-white/70 hover:text-primary-red transition-colors text-[15px] flex items-center gap-2">
+                                        <span className="text-primary-red text-xs">▸</span>
                                         {link}
                                     </Link>
                                 </li>
@@ -49,13 +49,14 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    {/* Services */}
+                    {/* Column 3: Services */}
                     <div>
-                        <h3 className="text-lg font-bold mb-6 text-primary-gold">Our Services</h3>
-                        <ul className="space-y-3">
-                            {['Criminal Law', 'Family Law', 'Property Law', 'Employment Law', 'Civil Litigation', 'Business Law'].map((service) => (
+                        <h4 className="text-[20px] font-bold mb-6 text-white">Services</h4>
+                        <ul className="space-y-4">
+                            {['Business Visa', 'Student Visa', 'Family Visa', 'Travel Visa', 'Work Visa'].map((service) => (
                                 <li key={service}>
-                                    <Link href="/services" className="text-gray-300 hover:text-primary-gold transition-colors text-sm">
+                                    <Link href="#" className="text-white/70 hover:text-primary-red transition-colors text-[15px] flex items-center gap-2">
+                                        <span className="text-primary-red text-xs">▸</span>
                                         {service}
                                     </Link>
                                 </li>
@@ -63,50 +64,50 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    {/* Contact Info */}
+                    {/* Column 4: Contact */}
                     <div>
-                        <h3 className="text-lg font-bold mb-6 text-primary-gold">Contact Us</h3>
-                        <ul className="space-y-4">
-                            <li className="flex items-start gap-3">
-                                <MapPin size={18} className="text-primary-gold flex-shrink-0 mt-1" />
-                                <span className="text-gray-300 text-sm">
-                                    123 Legal Street<br />
-                                    London, UK
+                        <h4 className="text-[20px] font-bold mb-6 text-white">Get In Touch</h4>
+                        <ul className="space-y-5">
+                            <li className="flex items-start gap-4">
+                                <div className="bg-white/5 p-2.5 rounded-full text-primary-red mt-1">
+                                    <MapPin size={18} />
+                                </div>
+                                <span className="text-white/70 text-[15px] leading-[1.6]">
+                                    234 Main Line Road,<br /> New York, NY 10001
                                 </span>
                             </li>
-                            <li className="flex items-center gap-3">
-                                <Phone size={18} className="text-primary-gold flex-shrink-0" />
-                                <a href="tel:+44XXXXXXXXX" className="text-gray-300 hover:text-primary-gold transition-colors text-sm">
-                                    +44 XXX XXX XXXX
+                            <li className="flex items-center gap-4">
+                                <div className="bg-white/5 p-2.5 rounded-full text-primary-red">
+                                    <Phone size={18} />
+                                </div>
+                                <a href="tel:+123456789" className="text-white/70 hover:text-primary-red transition-colors text-[15px]">
+                                    +1 234 567 89
                                 </a>
                             </li>
-                            <li className="flex items-center gap-3">
-                                <Mail size={18} className="text-primary-gold flex-shrink-0" />
-                                <a href="mailto:info@northwoodsolicitors.com" className="text-gray-300 hover:text-primary-gold transition-colors text-sm">
-                                    info@northwoodsolicitors.com
+                            <li className="flex items-center gap-4">
+                                <div className="bg-white/5 p-2.5 rounded-full text-primary-red">
+                                    <Mail size={18} />
+                                </div>
+                                <a href="mailto:info@mail.com" className="text-white/70 hover:text-primary-red transition-colors text-[15px]">
+                                    info@mail.com
                                 </a>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <Clock size={18} className="text-primary-gold flex-shrink-0 mt-1" />
-                                <span className="text-gray-300 text-sm">
-                                    Mon - Fri: 9:00 AM - 6:00 PM<br />
-                                    Sat: 10:00 AM - 2:00 PM
-                                </span>
                             </li>
                         </ul>
                     </div>
+
                 </div>
 
-                <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-gray-400 text-sm">
-                        © {new Date().getFullYear()} Northwood Solicitors. All rights reserved.
+                {/* Bottom Bar */}
+                <div className="border-t border-white/10 pt-8 mt-12 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p className="text-white/50 text-[14px]">
+                        Copyright © {new Date().getFullYear()} Northwood Solicitors. All rights reserved.
                     </p>
-                    <div className="flex gap-6 text-sm">
-                        <Link href="/privacy" className="text-gray-400 hover:text-primary-gold transition-colors">
+                    <div className="flex gap-6 text-[14px]">
+                        <Link href="/privacy" className="text-white/50 hover:text-white transition-colors">
                             Privacy Policy
                         </Link>
-                        <Link href="/terms" className="text-gray-400 hover:text-primary-gold transition-colors">
-                            Terms of Service
+                        <Link href="/terms" className="text-white/50 hover:text-white transition-colors">
+                            Terms & Conditions
                         </Link>
                     </div>
                 </div>

@@ -1,183 +1,167 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, Scale, Shield, Award, Phone } from 'lucide-react';
-import Image from 'next/image';
 
 const Hero = () => {
+    const words = ["Here", "Now"];
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setIndex((prev) => (prev + 1) % words.length);
+        }, 2500);
+        return () => clearInterval(interval);
+    }, []);
+
     return (
-        <section className="relative bg-white">
-            {/* Main Hero */}
-            <div className="relative min-h-[650px] flex items-center bg-gradient-to-br from-primary-navy via-secondary-blue to-primary-navy">
-                <div className="absolute inset-0 opacity-10">
-                    <div className="absolute inset-0 bg-[url('/pattern.svg')] bg-repeat opacity-20"></div>
+        <>
+            {/* Top Hero Banner */}
+            <section className="relative w-full bg-[#012696] font-manrope overflow-hidden">
+                {/* Desktop Split Backgrounds */}
+                <div className="absolute inset-0 z-0 flex flex-col lg:flex-row">
+                    {/* Left side blue with subtle pattern */}
+                    <div className="w-full lg:w-1/2 h-full bg-[#012696] relative overflow-hidden">
+                        <div
+                            className="absolute inset-0 bg-no-repeat bg-[center_right] opacity-30 mix-blend-screen"
+                            style={{
+                                backgroundImage: "url('https://elementor-kits-02.nicdark.com/immigration-visa-wordpress-elementor-kit/wp-content/uploads/sites/7/2024/01/bg-07.jpg')",
+                                backgroundSize: '80% auto'
+                            }}
+                        ></div>
+                    </div>
+                    {/* Right side image - Extends fully to right edge */}
+                    <div className="hidden lg:block w-1/2 h-full absolute right-0 top-0 bottom-0">
+                        <div
+                            className="w-full h-full bg-cover bg-[center_top] ml-auto"
+                            style={{ backgroundImage: "url('https://elementor-kits-02.nicdark.com/immigration-visa-wordpress-elementor-kit/wp-content/uploads/sites/7/2024/01/bg-01.jpg')" }}
+                        ></div>
+                    </div>
                 </div>
 
-                <div className="max-w-[1200px] mx-auto px-6 py-20 relative z-10 w-full">
-                    <div className="grid lg:grid-cols-2 gap-12 items-center">
+                {/* Main Container */}
+                <div className="relative z-10 w-full max-w-[1200px] mx-auto flex flex-col pt-[150px] lg:pt-[220px] pb-[120px] lg:pb-[180px]">
+                    <div className="flex flex-col lg:flex-row w-full px-4 items-center text-white relative">
+
                         {/* Left Content */}
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8 }}
-                        >
-                            <motion.span
-                                className="inline-block bg-primary-gold/20 text-primary-gold px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase mb-6"
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 0.2 }}
-                            >
-                                Trusted Legal Experts Since 1998
-                            </motion.span>
+                        <div className="relative z-10 w-full lg:w-[60%] xl:w-[65%] flex flex-col gap-6 py-[40px] lg:py-0">
+                            <div className="flex flex-col">
+                                <h3 className="text-[55px] md:text-[80px] lg:text-[112px] font-[800] leading-[1.05em] m-0 p-0 text-left tracking-[-2px] mb-4">
+                                    <span className="text-white block">New Visa</span>
+                                    <div className="flex items-center flex-wrap">
+                                        <span className="text-white mr-2 lg:mr-4">Start</span>
+                                        <div className="h-[1.1em] overflow-hidden inline-flex items-end text-[#DB1A21]">
+                                            <AnimatePresence mode="wait">
+                                                <motion.span
+                                                    key={index}
+                                                    initial={{ y: 50, opacity: 0 }}
+                                                    animate={{ y: 0, opacity: 1 }}
+                                                    exit={{ y: -50, opacity: 0 }}
+                                                    transition={{ duration: 0.5 }}
+                                                    className="leading-[1em]"
+                                                >
+                                                    {words[index]}
+                                                </motion.span>
+                                            </AnimatePresence>
+                                        </div>
+                                    </div>
+                                </h3>
+                                <p className="text-white text-[16px] md:text-[20px] font-[400] leading-[1.6em] m-0 p-0 max-w-[650px] mb-8 lg:pr-10">
+                                    Bridging Dreams, Connecting Continents: Your Visa, Your Voyage, Our Expertise! Welcomes You to the Gateway of Boundless Possibilities, Where Your Journey Unfolds Instantly!
+                                </p>
+                            </div>
 
-                            <motion.h1
-                                className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-white leading-tight"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.3 }}
-                            >
-                                Expert Legal
-                                <span className="text-primary-gold block mt-2">Representation</span>
-                            </motion.h1>
+                            <div className="flex flex-row flex-wrap gap-5">
+                                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+                                    <Link href="#" className="inline-flex flex-row items-center gap-[10px] bg-[#DB1A21] text-white px-[45px] py-[22px] font-[800] text-[14px] tracking-[1px] hover:bg-white hover:text-[#012696] transition-colors rounded-sm">
+                                        <svg className="w-4 h-4 fill-current" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 8c137 0 248 111 248 248S393 504 256 504 8 393 8 256 119 8 256 8zm113.9 231L234.4 103.5c-9.4-9.4-24.6-9.4-33.9 0l-17 17c-9.4 9.4-9.4 24.6 0 33.9L285.1 256 183.5 357.6c-9.4 9.4-9.4 24.6 0 33.9l17 17c9.4 9.4 24.6 9.4 33.9 0L369.9 273c9.4-9.4 9.4-24.6 0-34z"></path></svg>
+                                        <span className="uppercase">Work Visa</span>
+                                    </Link>
+                                </motion.div>
+                                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
+                                    <Link href="#" className="inline-flex bg-[#DB1A21] text-white px-[45px] py-[22px] font-[800] text-[14px] tracking-[1px] hover:bg-white hover:text-[#012696] transition-colors rounded-sm">
+                                        <span className="uppercase">Immigration</span>
+                                    </Link>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                            <motion.p
-                                className="text-xl text-gray-300 mb-8 leading-relaxed"
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 0.5 }}
-                            >
-                                Providing professional legal services with integrity, dedication, and proven results for over 25 years.
-                            </motion.p>
+            {/* Info Boxes Section */}
+            <section className="w-full bg-[#FFFFFF] font-manrope">
+                <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row px-4 lg:-mt-[150px] relative z-20 pb-[40px] lg:pb-[80px]">
 
-                            <motion.div
-                                className="flex flex-wrap gap-4 mb-12"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.6 }}
-                            >
-                                <Link href="/contact">
-                                    <button className="bg-primary-gold text-white px-8 py-4 rounded-full font-bold uppercase text-sm hover:bg-white hover:text-primary-navy transition-all shadow-lg flex items-center gap-2 group">
-                                        Free Consultation
-                                        <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                                    </button>
+                    {/* Box 1 */}
+                    <motion.div
+                        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
+                        className="w-full lg:w-1/3 flex flex-col gap-5 p-[40px] xl:p-[50px] relative group overflow-hidden bg-[#012696] lg:border-r border-[#ffffff20]"
+                    >
+                        <div className="absolute inset-0 bg-[url('https://elementor-kits-02.nicdark.com/immigration-visa-wordpress-elementor-kit/wp-content/uploads/sites/7/2024/01/thinking-of-america.jpg')] bg-cover bg-center mix-blend-multiply opacity-[0.3] transition-transform duration-500 group-hover:scale-110 z-0"></div>
+                        <div className="relative z-10 flex flex-col gap-4 text-left">
+                            <img src="https://elementor-kits-02.nicdark.com/immigration-visa-wordpress-elementor-kit/wp-content/uploads/sites/7/2024/01/icon-white-05.png" alt="" className="w-[60px]" />
+                            <h4 className="text-[#FFFFFF] text-[24px] xl:text-[28px] font-[800] leading-[1.2em]">Immigration Passport Request</h4>
+                            <p className="text-[#D4D4D4] text-[16px] font-[500] leading-[1.6em] m-0 pr-4">Discover the power of collaboration by connecting with our team of seasoned experts.</p>
+                            <div className="flex items-center gap-4 text-white mt-4">
+                                <svg className="w-[30px] h-[30px] fill-[#DB1A21] transition-colors" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M497.39 361.8l-112-48a24 24 0 0 0-28 6.9l-49.6 60.6A370.66 370.66 0 0 1 130.6 204.11l60.6-49.6a23.94 23.94 0 0 0 6.9-28l-48-112A24.16 24.16 0 0 0 122.6.61l-104 24A24 24 0 0 0 0 48c0 256.5 207.9 464 464 464a24 24 0 0 0 23.4-18.6l24-104a24.29 24.29 0 0 0-14.01-27.6z"></path></svg>
+                                <span className="font-[800] text-[22px] xl:text-[26px] leading-[1.2em]">+1 735 293 385</span>
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Box 2 */}
+                    <motion.div
+                        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
+                        className="w-full lg:w-1/3 flex flex-col gap-5 p-[40px] xl:p-[50px] relative group overflow-hidden bg-[#012696]"
+                    >
+                        <div className="absolute inset-0 bg-[url('https://elementor-kits-02.nicdark.com/immigration-visa-wordpress-elementor-kit/wp-content/uploads/sites/7/2024/01/selective-focus-of-female-lawyer-with-stamp-in-hand-holding-clipboard-with-visa-application.jpg')] bg-cover bg-center mix-blend-multiply opacity-[0.4] transition-transform duration-500 group-hover:scale-110 z-0"></div>
+                        <div className="relative z-10 flex flex-col gap-4 text-left h-full">
+                            <img src="https://elementor-kits-02.nicdark.com/immigration-visa-wordpress-elementor-kit/wp-content/uploads/sites/7/2024/01/icon-white-04.png" alt="" className="w-[60px]" />
+                            <h4 className="text-[#FFFFFF] text-[24px] xl:text-[28px] font-[800] leading-[1.2em] pr-8">Unlock Growth Opportunities</h4>
+                            <p className="text-[#D4D4D4] text-[16px] font-[500] leading-[1.6em] m-0 pr-4">Contact us today to explore the limitless possibilities that await your enterprise and Embark on a journey of expansion.</p>
+                            <div className="mt-auto pt-6">
+                                <Link href="#" className="inline-block bg-[#DB1A21] text-white px-[45px] py-[22px] font-[800] text-[14px] tracking-[1px] hover:bg-[#FFFFFF] hover:text-[#012696] transition-colors rounded-[3px] uppercase">
+                                    <span>Check More</span>
                                 </Link>
-                                <a href="tel:+44XXXXXXXXX">
-                                    <button className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-bold uppercase text-sm hover:bg-white hover:text-primary-navy transition-all flex items-center gap-2">
-                                        <Phone size={18} />
-                                        Call Now
-                                    </button>
-                                </a>
-                            </motion.div>
-
-                            {/* Stats */}
-                            <motion.div
-                                className="grid grid-cols-3 gap-6"
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 0.8 }}
-                            >
-                                <div className="border-l-4 border-primary-gold pl-4">
-                                    <div className="text-3xl font-bold text-primary-gold mb-1">500+</div>
-                                    <div className="text-xs text-gray-400 uppercase">Cases Won</div>
-                                </div>
-                                <div className="border-l-4 border-primary-gold pl-4">
-                                    <div className="text-3xl font-bold text-primary-gold mb-1">25+</div>
-                                    <div className="text-xs text-gray-400 uppercase">Years Experience</div>
-                                </div>
-                                <div className="border-l-4 border-primary-gold pl-4">
-                                    <div className="text-3xl font-bold text-primary-gold mb-1">98%</div>
-                                    <div className="text-xs text-gray-400 uppercase">Success Rate</div>
-                                </div>
-                            </motion.div>
-                        </motion.div>
-
-                        {/* Right Content - Image */}
-                        <motion.div
-                            className="hidden lg:block relative"
-                            initial={{ opacity: 0, x: 50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8, delay: 0.4 }}
-                        >
-                            <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl">
-                                <Image
-                                    src="/hero-lawyer.jpg"
-                                    alt="Professional Legal Services"
-                                    fill
-                                    className="object-cover"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-primary-navy/60 to-transparent"></div>
                             </div>
+                        </div>
+                    </motion.div>
 
-                            {/* Floating Card */}
-                            <motion.div
-                                className="absolute -bottom-8 -left-8 bg-white p-6 rounded-xl shadow-2xl"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 1 }}
-                            >
-                                <div className="flex items-center gap-4">
-                                    <div className="bg-primary-gold/10 p-3 rounded-full">
-                                        <Award className="text-primary-gold" size={32} />
+                    {/* Box 3 */}
+                    <motion.div
+                        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
+                        className="w-full lg:w-1/3 flex flex-col gap-5 p-[40px] xl:p-[50px] relative group overflow-hidden bg-[#DB1A21]"
+                    >
+                        <div className="absolute inset-0 bg-[url('https://elementor-kits-02.nicdark.com/immigration-visa-wordpress-elementor-kit/wp-content/uploads/sites/7/2024/01/bg-01.jpg')] bg-cover bg-center mix-blend-multiply opacity-[0.2] transition-transform duration-500 group-hover:scale-110 z-0"></div>
+                        <div className="relative z-10 flex flex-col gap-4 text-left h-full">
+                            <img src="https://elementor-kits-02.nicdark.com/immigration-visa-wordpress-elementor-kit/wp-content/uploads/sites/7/2024/01/icon-white-03.png" alt="" className="w-[60px]" />
+                            <h4 className="text-[#FFFFFF] text-[24px] xl:text-[28px] font-[800] leading-[1.2em]">Schedule a Consultation</h4>
+
+                            <div className="flex flex-col mt-auto w-full pt-4">
+                                <div className="flex flex-col xl:flex-row xl:flex-wrap xl:items-center border-b border-[#ffffff30] py-4 gap-2">
+                                    <div className="flex-1">
+                                        <p className="text-[#FFFFFF] text-[15px] font-[400] m-0">Emily Thompson</p>
                                     </div>
-                                    <div>
-                                        <div className="text-2xl font-bold text-primary-navy">Award Winning</div>
-                                        <div className="text-sm text-dark-grey">Legal Excellence</div>
+                                    <div className="xl:text-right">
+                                        <p className="text-[#FFFFFF] text-[16px] font-[800] m-0">info@mail.com</p>
                                     </div>
                                 </div>
-                            </motion.div>
-                        </motion.div>
-                    </div>
+                                <div className="flex flex-col xl:flex-row xl:flex-wrap xl:items-center border-b border-[#ffffff30] py-4 gap-2">
+                                    <div className="flex-1">
+                                        <p className="text-[#FFFFFF] text-[15px] font-[400] m-0">Benjamin Parker</p>
+                                    </div>
+                                    <div className="xl:text-right">
+                                        <p className="text-[#FFFFFF] text-[16px] font-[800] m-0">contact@mail.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
                 </div>
-            </div>
-
-            {/* Feature Cards */}
-            <div className="relative -mt-20 z-20">
-                <div className="max-w-[1200px] mx-auto px-6">
-                    <div className="grid md:grid-cols-3 gap-6">
-                        <motion.div
-                            initial={{ opacity: 0, y: 50 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.5 }}
-                            className="bg-white p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all group border-t-4 border-primary-gold"
-                        >
-                            <div className="bg-primary-gold/10 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary-gold transition-all">
-                                <Scale className="text-primary-gold group-hover:text-white transition-colors" size={32} />
-                            </div>
-                            <h3 className="text-xl font-bold text-primary-navy mb-3">Expert Counsel</h3>
-                            <p className="text-dark-grey text-sm leading-relaxed">Experienced solicitors providing strategic legal advice tailored to your needs.</p>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 50 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.7 }}
-                            className="bg-primary-gold p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all group"
-                        >
-                            <div className="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:bg-white transition-all">
-                                <Shield className="text-white group-hover:text-primary-gold transition-colors" size={32} />
-                            </div>
-                            <h3 className="text-xl font-bold text-white mb-3">Client Protection</h3>
-                            <p className="text-white/90 text-sm leading-relaxed">Your rights and interests are our top priority in every case we handle.</p>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 50 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.9 }}
-                            className="bg-white p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all group border-t-4 border-primary-gold"
-                        >
-                            <div className="bg-primary-gold/10 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary-gold transition-all">
-                                <Award className="text-primary-gold group-hover:text-white transition-colors" size={32} />
-                            </div>
-                            <h3 className="text-xl font-bold text-primary-navy mb-3">Proven Results</h3>
-                            <p className="text-dark-grey text-sm leading-relaxed">Track record of successful outcomes and satisfied clients across all practice areas.</p>
-                        </motion.div>
-                    </div>
-                </div>
-            </div>
-        </section>
+            </section>
+        </>
     );
 };
 
